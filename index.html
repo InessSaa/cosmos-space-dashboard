@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -20,8 +20,6 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" crossorigin href="./assets/css/style.css" />
-    <link rel="stylesheet" crossorigin href="./assets/css/custom-style.css" />
-
   </head>
   <body
     class="bg-linear-to-br from-space-dark via-slate-900 to-space-blue font-inter text-white"
@@ -50,7 +48,6 @@
       <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
         <a
           href="#"
-          
           data-section="today-in-space"
           class="nav-link flex items-center space-x-3 px-3 py-2.5 bg-blue-500/10 text-blue-400 rounded-lg font-medium transition-colors"
         >
@@ -61,7 +58,7 @@
           href="#"
           id="btnLaunches"
           data-section="launches"
-          class="nav-link flex items-center space-x-3 px-3 py-2.5 text-slate-300  hover:bg-slate-800 rounded-lg font-medium transition-colors"
+          class="nav-link flex items-center space-x-3 px-3 py-2.5 text-slate-300 hover:bg-slate-800 rounded-lg font-medium transition-colors"
         >
           <i class="fas fa-rocket w-5"></i>
           <span>Launches</span>
@@ -163,7 +160,7 @@
       <section
         id="today-in-space"
         data-section="today-in-space"
-        class="app-section  min-h-screen py-4 lg:py-8 px-4 lg:px-6 bg-slate-900/50"
+        class="app-section min-h-screen py-4 lg:py-8 px-4 lg:px-6 bg-slate-900/50"
       >
         <div class="max-w-7xl mx-auto">
           <div
@@ -315,9 +312,20 @@
             </p>
           </div>
           <div id="featured-launch" class="mb-8">
-
             <!----------- STATIC FEATURED LAUNCH ------------------------->
+            <!-- 
             
+             <div
+                      class="inline-flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-500/20 to-purple-500/20 rounded-xl mb-6"
+                    >
+                   
+                      <i class="fas fa-clock text-2xl text-blue-400 "></i>
+                      <div>
+                        <p class="text-2xl font-bold text-blue-400 ">2</p>
+                        <p class="text-xs text-slate-400 ">Days Until Launch</p>
+                      </div>
+                    </div>
+            -->
           </div>
           <div class="mb-6">
             <h3 class="text-xl font-semibold mb-4">All Upcoming Launches</h3>
@@ -328,8 +336,7 @@
           >
             <!--------------------------  -->
 
-          
-           <!-- ---------------------- -->
+            <!-- ---------------------- -->
           </div>
         </div>
       </section>
@@ -358,8 +365,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="mercure"
               style="--planet-color: #eab308"
-              onmouseover="this.style.borderColor='#eab30880'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#eab30880'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -376,8 +383,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="venus"
               style="--planet-color: #f97316"
-              onmouseover="this.style.borderColor='#f9731680'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#f9731680'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -394,8 +401,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="terre"
               style="--planet-color: #3b82f6"
-              onmouseover="this.style.borderColor='#3b82f680'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#3b82f680'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -412,8 +419,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="mars"
               style="--planet-color: #ef4444"
-              onmouseover="this.style.borderColor='#ef444480'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#ef444480'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -430,8 +437,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="jupiter"
               style="--planet-color: #fb923c"
-              onmouseover="this.style.borderColor='#fb923c80'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#fb923c80'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -448,8 +455,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="saturne"
               style="--planet-color: #facc15"
-              onmouseover="this.style.borderColor='#facc1580'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#facc1580'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -466,8 +473,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="uranus"
               style="--planet-color: #06b6d4"
-              onmouseover="this.style.borderColor='#06b6d480'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#06b6d480'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -484,8 +491,8 @@
               class="planet-card bg-slate-800/50 border border-slate-700 rounded-2xl p-4 transition-all cursor-pointer group"
               data-planet-id="neptune"
               style="--planet-color: #2563eb"
-              onmouseover="this.style.borderColor='#2563eb80'"
-              onmouseout="this.style.borderColor='#334155'"
+              onmouseover="this.style.borderColor = '#2563eb80'"
+              onmouseout="this.style.borderColor = '#334155'"
             >
               <div class="relative mb-3 h-24 flex items-center justify-center">
                 <img
@@ -498,7 +505,10 @@
               <p class="text-xs text-slate-400 text-center">30.05 AU</p>
             </div>
           </div>
-          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6  " id="planet-dash">
+          <div
+            class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6"
+            id="planet-dash"
+          >
             <div
               class="xl:col-span-2 bg-slate-800/50 border border-slate-700 rounded-xl md:rounded-2xl p-4 md:p-6 lg:p-8"
             >
@@ -511,7 +521,7 @@
                   <img
                     id="planet-detail-image"
                     class="w-full h-full object-contain"
-                    src="./assets/images/earth.png"
+                    src="./assets/images/terre.png"
                     alt="earth planet detailed realistic render with clouds and continents"
                   />
                 </div>
@@ -779,7 +789,10 @@
               </button>
             </div>
           </div>
-          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6  " id="planet-dash"></div>
+          <div
+            class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6"
+            id="planet-dash"
+          ></div>
           <div class="mt-8">
             <h2 class="text-xl md:text-2xl font-space font-bold mb-4 md:mb-6">
               Planet Comparison

@@ -1,10 +1,9 @@
 // WRITE YOUR JS CODE HERE
 
-
 //! variable --------------------------------------------
 const links = document.querySelectorAll(".nav-link");
 const sections = document.querySelectorAll(".app-section");
-const featLaunch= document.getElementById("featured-launch");
+const featLaunch = document.getElementById("featured-launch");
 //! Events -----------------------------------------------
 links.forEach((link) => {
   link.addEventListener("click", function () {
@@ -28,54 +27,55 @@ links.forEach((link) => {
 });
 
 //!-----------------------------------------
-let res="";
+let res = "";
 
-let laun="";
-fetch("https://lldev.thespacedevs.com/2.3.0/launches/upcoming/?limit=10").then(response=>response.json()).then(data=>{
-   
-  // ----------------FeaturedLaunch------------------------------
+let laun = "";
+fetch("https://lldev.thespacedevs.com/2.3.0/launches/upcoming/?limit=10")
+  .then((response) => response.json())
+  .then((data) => {
+    // ----------------FeaturedLaunch------------------------------
 
-  const featuredLaunch = data.results[0];
-  
-  const date = new Date(featuredLaunch.net);
+    const featuredLaunch = data.results[0];
 
-const formattedDate = date.toLocaleDateString("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC"
-});
+    const date = new Date(featuredLaunch.net);
 
-const formattedTime = date.toLocaleTimeString("en-US", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: true,
-  timeZone: "UTC"
-});
- //!----------------------------------------------
-const featuredLaunc = data.results[0];
+    const formattedDate = date.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
 
-const launchTime = new Date("2026-11-26T00:18:00Z");
-const now = new Date();
+    const formattedTime = date.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "UTC",
+    });
+    //!----------------------------------------------
+    const featuredLaunc = data.results[0];
 
-const difference = launchTime - now;
+    const launchTime = new Date("2026-11-26T00:18:00Z");
+    const now = new Date();
 
-if (difference > 0) {
+    const difference = launchTime - now;
 
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((difference / (1000 * 60)) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
+    if (difference > 0) {
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((difference / (1000 * 60)) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
 
-  console.log(`${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`);
+      console.log(
+        `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`,
+      );
+    } else {
+      console.log("Launch time has passed!");
+    }
 
-} else {
-  console.log("Launch time has passed!");
-}
+    //!---------------------------------------------
 
- //!---------------------------------------------
-
-laun=`
+    laun = `
 <div
               class="relative bg-slate-800/30 border border-slate-700 rounded-3xl overflow-hidden group hover:border-blue-500/50 transition-all"
              
@@ -96,7 +96,7 @@ laun=`
                       <span
                         class="px-4 py-1.5 bg-green-500/20 text-green-400 rounded-full text-sm font-semibold"
                       >
-                       ${featuredLaunch.status.abbrev }
+                       ${featuredLaunch.status.abbrev}
                       </span>
                     </div>
                     <h3 class="text-3xl font-bold mb-3 leading-tight">
@@ -114,16 +114,7 @@ laun=`
                         <span>${featuredLaunch.rocket.configuration.name}</span>
                       </div>
                     </div>
-                    <div
-                      class="inline-flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-500/20 to-purple-500/20 rounded-xl mb-6"
-                    >
                    
-                      <i class="fas fa-clock text-2xl text-blue-400 "></i>
-                      <div>
-                        <p class="text-2xl font-bold text-blue-400 ">2</p>
-                        <p class="text-xs text-slate-400 ">Days Until Launch</p>
-                      </div>
-                    </div>
                     <div class="grid xl:grid-cols-2 gap-4 mb-6">
                       <div class="bg-slate-900/50 rounded-xl p-4">
                         <p
@@ -194,7 +185,7 @@ laun=`
                     <!-- Placeholder image/icon since we can't load external images reliably without correct URLs -->
                     <div
                       class="flex items-center justify-center h-full min-h-[400px] bg-slate-800"
-                     style="background-image: url('${featuredLaunch.image?.thumbnail_url  || ""}');background-repeat: no-repeat; background-size: 100% 100%;"
+                     style="background-image: url('${featuredLaunch.image?.thumbnail_url || ""}');background-repeat: no-repeat; background-size: 100% 100%;"
 
                     >
                       
@@ -208,32 +199,32 @@ laun=`
               </div>
             </div>
 `;
-featLaunch.innerHTML= laun;
-   //------------------------------------------------------------
+    featLaunch.innerHTML = laun;
+    //------------------------------------------------------------
     const otherLaunches = data.results.slice(1);
-   otherLaunches.forEach((launch,i)=>{
-       const date = new Date(launch.net);
+    otherLaunches.forEach((launch, i) => {
+      const date = new Date(launch.net);
 
-const formattedDate = date.toLocaleDateString("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC"
-});
+      const formattedDate = date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      });
 
-const formattedTime = date.toLocaleTimeString("en-US", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: true,
-  timeZone: "UTC"
-});
-      
-      res+=`<div
+      const formattedTime = date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "UTC",
+      });
+
+      res += `<div
               class="bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group cursor-pointer  bg-cover bg-center bg-center bg-no-repeat"
             >
               <div
                 class="relative h-48 bg-slate-900/50 flex items-center justify-center" 
-                style="background-image: url('${launch.image?.thumbnail_url  || ""}');background-repeat: no-repeat; background-size: 100% 100%;"
+                style="background-image: url('${launch.image?.thumbnail_url || ""}');background-repeat: no-repeat; background-size: 100% 100%;"
               >
                 
 
@@ -294,29 +285,25 @@ const formattedTime = date.toLocaleTimeString("en-US", {
               </div>
             </div>`;
     });
-           document.getElementById("launches-grid").innerHTML=res;
-
-}).catch(error=>{console.log("Errooooooor",error);});
-
+    document.getElementById("launches-grid").innerHTML = res;
+  })
+  .catch((error) => {
+    console.log("Errooooooor", error);
+  });
 
 //!  --------------------------------------------
 //!  -------------------------------------------
-const planetDash= document.getElementById("planet-dash");
-const planetsCard=document.querySelectorAll(".planet-card");
-let cartona="" 
+const planetDash = document.getElementById("planet-dash");
+const planetsCard = document.querySelectorAll(".planet-card");
+let cartona = "";
 fetch("https://solar-system-opendata-proxy.vercel.app/api/planets")
-.then(response=>response.json())
-.then(data=>{
-planetsCard.forEach(card=>{
-
-card.addEventListener('click', function(c,i){
-
-
-data.bodies.find(planet => {
- 
-    if( planet.id.toLowerCase() == this.dataset.planetId.toLowerCase()){
-
-cartona=`
+  .then((response) => response.json())
+  .then((data) => {
+    planetsCard.forEach((card) => {
+      card.addEventListener("click", function (c, i) {
+        data.bodies.find((planet) => {
+          if (planet.id.toLowerCase() == this.dataset.planetId.toLowerCase()) {
+            cartona = `
 
             <div
               class="xl:col-span-2 bg-slate-800/50 border border-slate-700 rounded-xl md:rounded-2xl p-4 md:p-6 lg:p-8"
@@ -595,23 +582,30 @@ cartona=`
           
 `;
 
-planetDash.innerHTML= cartona;
-
-    }
-});
-
+            planetDash.innerHTML = cartona;
+          }
+        });
+      });
+    });
+  })
+  .catch((error) => {
+    console.log("Errrrrrrrrrrror", error);
   });
-})
- 
-})
-.catch(error=>{
-console.log("Errrrrrrrrrrror",error);
+
+  //!-----------------------
+
+  //fetch("https://science.nasa.gov/wp-json/wp/v2/apod-basic")
+   fetch("https://api.nasa.gov/planetary/apod?api_key=Lnr8zf8hCz7rzCqgbNTfjMBNt6NGcFrFLPq7F7Td")
+.then(response => response.json())
+.then(data => {
+    console.log("hi");
+
+    console.log(data.title);
+    console.log(data.explanation);
+    console.log(data.date);
+    console.log(data.media_type);
+
+}).catch(e=>{
+    console.log("error",e);
+
 });
-
-
-
-
-
-
-
-
